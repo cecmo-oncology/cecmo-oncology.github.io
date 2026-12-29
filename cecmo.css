@@ -1093,3 +1093,28 @@ figcaption
   font-size: 10pt; 
   line-height: 1em;
 }
+
+h2.highlight
+{
+ position: relative; 
+ 
+ text-align: center; 
+ 
+ margin: 0mm;
+// background-color: #EEF5F4; 
+ padding: 1mm;
+
+ margin-top: 1mm;
+ margin-bottom: 3mm;
+ border: 0px solid red;
+ 
+ color: black;
+ font-size: 20pt;
+}
+
+figure.highlight
+{
+  width: 8cm;
+  background-color: #EEF5F4; 
+
+}

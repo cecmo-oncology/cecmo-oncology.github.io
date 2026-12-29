@@ -1,13 +1,13 @@
 <xml>
     <metadata>
-        <number_of_highlights>2</number_of_highlights>
+        <number_of_highlights>1</number_of_highlights>
     </metadata>
 
     <highlights>
         <highlight ID="0">
             <image>data/highlights/Cell_2025/new_tumor_immune.png</image>
-            <alt>Alt text</alt>
-            <description>This is a description</description>
+            <alt>Simulated immune cells attacking a hypoxic tumor.</alt>
+            <description><b>A new language to accelerate science.</b> In 2025, Macklin and colleagues developed a new, human-interpretable grammar that can describe the biology governing simulated cell behaviors in plain language, vastly accelerating scientific development. This new technology helps power interpretable virtual tissues in CeCMO.</description>
             <citation>Johnson et al., Cell (2025)</citation>
             <url>https://doi.org/10.1016/j.cell.2025.06.048</url>
         </highlight>

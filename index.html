@@ -20,10 +20,28 @@ function displayHighlight(id) {
     const url = h.querySelector("url").textContent;
 
     document.write(`
-        <figure>
-            <b class="center">Featured Highlight</b>
+        <figure class="highlight">
+            <h2 class="highlight">Featured Highlight</h2>
             <img class="figure" src="${img}" alt="${alt}">
-            <figcaption>${desc} From <a href="${url}">${cite}</a>.</figcaption>
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
+        </figure>
+    `);
+}
+
+
+function test_displayHighlight(id) {
+
+    const img = "data/highlights/Cell_2025/new_tumor_immune.png";
+    const alt = "alt text";
+    const desc = "<b>A new language to accelerate science.</b> In 2025, Macklin and colleagues developed a new, human-interpretable grammar that can describe the biology governing simulated cell behaviors in plain language, vastly accelerating scientific development. This new technology helps power interpretable virtual tissues in CeCMO. ";
+    const cite = "Macklin et al. (2026)";
+    const url = "https://doi.org/10.1016/j.cell.2025.06.048"; 
+
+    document.write(`
+        <figure class="highlight">
+            <h2 class="highlight">Featured Highlight</h2>
+            <img class="figure" src="${img}" alt="${alt}">
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
         </figure>
     `);
 }
@@ -93,7 +111,8 @@ function display_random_highlight() {
 
        <script>
        // displayHighlight(0);
-       display_random_highlight();
+       // test_displayHighlight(0); 
+        display_random_highlight();
        </script>
 
        <p>Cancerous tissues are highly adaptive multicellular ecosystems whose cells interact and communicate through chemical and physical signals. During treatment, off-target single-cell responses and cell-cell interactions can drive unintended emergent tissue-level responses, culminating in treatment failure. To improve patient survivorship, therapeutic design must ac-count for these cancer systems dynamics from the very beginning&mdash;from early experimentation to clinical trial design and practice. We require new model systems&mdash;physics-based computational models grounded in solid biological data and knowledge&mdash;that can drive better understanding of complex cancer tissue ecosystems, rapidly explore new treatment ideas, and design more effective clinical trials. Ultimately, these physics-based simulation models will form the basis of cancer patient digital twins: cancer forecasting models calibrated to individual patients to predict their cancer dynamics and treatment response, and to virtually explore and rank thousands of possible treatment plans to help oncologists attain better therapeutic outcomes.</p>
