@@ -7,11 +7,8 @@ function displayHighlight(id) {
     filename = "./data/highlights.xml"; 
 
     const xhr = new XMLHttpRequest();
-    document.write("b"); 
     xhr.open("GET", filename, false);
-    document.write("c"); 
     xhr.send();
-    document.write("d"); 
 
 
 /*
@@ -23,16 +20,13 @@ const text = xhr.responseText;
 
 
     const xml = xhr.responseXML;
-    document.write("e"); 
     const h = xml.querySelector(`highlight[ID="${id}"]`);
-    document.write("f"); 
 
     const img = h.querySelector("image").textContent;
     const alt = h.querySelector("alt").textContent;
     const desc = h.querySelector("description").textContent;
     const cite = h.querySelector("citation").textContent;
     const url = h.querySelector("url").textContent;
-    document.write("g"); 
 
     document.write(`
         <figure>
