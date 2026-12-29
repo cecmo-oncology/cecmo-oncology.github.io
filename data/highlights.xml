@@ -1,0 +1,18 @@
+<xml>
+    <metadata>
+        <number_of_highlights>1</number_of_highlights>
+    </metadata>
+
+    <highlights>
+        <highlight ID="0">
+            <image>data/hightlights/Cell_2025/new_tumor_immune.png</image>
+            <alt>Alt text</alt>
+            <description>This is a description</description>
+            <citation>Johnson et al., Cell (2025)</citation>
+            <url>https://doi.org/10.1016/j.cell.2025.06.048</url>
+        </highlight>
+
+    </highlights>
+
+
+</xml>
