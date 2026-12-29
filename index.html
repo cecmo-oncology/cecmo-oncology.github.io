@@ -28,6 +28,19 @@ function displayHighlight(id) {
 }
 
 
+function display_random_highlight() {
+    const xhr = new XMLHttpRequest();
+    filename = "./data/highlights.xml";
+    xhr.open("GET", filename, false);
+    xhr.send();
+
+    const xml = xhr.responseXML;
+    const num_highlights = parseInt(xml.querySelector("number_of_highlights").textContent, 10);
+    const ind = Math.floor(Math.random() * num_highlights);
+
+    displayHighlight(ind);
+}
+
 </script>
 
 
@@ -78,7 +91,8 @@ function displayHighlight(id) {
        <h1>Introducing CeCMO</h1>
 
        <script>
-       displayHighlight(0);
+       // displayHighlight(0);
+       display_random_highlight();
        </script>
 
        <p>Cancerous tissues are highly adaptive multicellular ecosystems whose cells interact and communicate through chemical and physical signals. During treatment, off-target single-cell responses and cell-cell interactions can drive unintended emergent tissue-level responses, culminating in treatment failure. To improve patient survivorship, therapeutic design must ac-count for these cancer systems dynamics from the very beginning&mdash;from early experimentation to clinical trial design and practice. We require new model systems&mdash;physics-based computational models grounded in solid biological data and knowledge&mdash;that can drive better understanding of complex cancer tissue ecosystems, rapidly explore new treatment ideas, and design more effective clinical trials. Ultimately, these physics-based simulation models will form the basis of cancer patient digital twins: cancer forecasting models calibrated to individual patients to predict their cancer dynamics and treatment response, and to virtually explore and rank thousands of possible treatment plans to help oncologists attain better therapeutic outcomes.</p>
