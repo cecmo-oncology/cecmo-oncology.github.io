@@ -10,15 +10,6 @@ function displayHighlight(id) {
     xhr.open("GET", filename, false);
     xhr.send();
 
-
-/*
-const xhr = new XMLHttpRequest();
-xhr.open("GET", "data/higlights.xml", false);
-xhr.send();
-const text = xhr.responseText;
-*/
-
-
     const xml = xhr.responseXML;
     const h = xml.querySelector(`highlight[ID="${id}"]`);
 
@@ -35,9 +26,6 @@ const text = xhr.responseText;
         </figure>
     `);
 }
-
-// Usage:
-// displayHighlight(0);
 
 
 </script>
