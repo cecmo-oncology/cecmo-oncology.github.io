@@ -29,6 +29,8 @@ p {
   padding: 0;
   margin: 0 0 1rem 0;
   text-align: left;
+
+  hyphens: auto;
 }
 
 h1, h2, h3, h4, h5 {

@@ -3,6 +3,8 @@ html
  background-color: rgb(128,128,128);
  font-family: arial, helvetica, times;
  text-align: justify;
+
+ hyphens: auto; 
 }
 
 body
@@ -38,6 +40,8 @@ p
  margin-bottom: 5mm;
  
  text-align: justify; 
+ 
+ hyphens: auto; 
 }
 
 h1,h2,h3,h4,h5
@@ -1125,4 +1129,26 @@ figure.highlight
 .mobile
 {
   display: none;
+}
+
+dt
+{
+  font-weight: bold; 
+  margin-left: -5mm;
+  margin-right: 2mm;
+  border: 0px solid blue; 
+  float: left;
+  text-decoration: underline;
+
+  hyphens: auto;
+}
+dt:after
+{ content: ":" }
+
+dd
+{
+  margin-left: 0mm;
+  border: 0px solid magenta;   
+
+  hyphens: auto;
 }
