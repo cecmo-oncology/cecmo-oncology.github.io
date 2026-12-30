@@ -104,7 +104,7 @@ div.menu
  border: 0px solid black;
  border-top: 1px solid black;
  
- font-size: 3.3mm; /*.13in; */
+ font-size: 3.5mm; /*.13in; */
  
  background-color: black; 
  background-repeat: repeat-x;
@@ -145,7 +145,7 @@ div.menu_button, span.menu_button
  text-align: center;
  
  margin: 0px;
- height: 0.6cm;
+ height: 5.5mm;
  padding: 2mm; 
  
  padding-left: 2.5mm; /*1mm;  */
@@ -218,7 +218,7 @@ div.menu_button_IU, span.menu_button_IU
  color: white;
  background-color: black;
  
- background-image: url('./images/menu_button_red.png');
+// background-image: url('./images/menu_button_red.png');
  background-repeat:repeat-x;
 }
 
