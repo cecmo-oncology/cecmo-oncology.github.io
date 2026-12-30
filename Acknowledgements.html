@@ -1,0 +1,180 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+
+<script>
+function displayHighlight(id, align="right") {
+
+    filename = "./data/highlights.xml"; 
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", filename, false);
+    xhr.send();
+
+    const xml = xhr.responseXML;
+    const h = xml.querySelector(`highlight[ID="${id}"]`);
+
+    const img = h.querySelector("image").textContent;
+    const alt = h.querySelector("alt").textContent;
+    const desc = h.querySelector("description").textContent;
+    const cite = h.querySelector("citation").textContent;
+    const url = h.querySelector("url").textContent;
+
+    document.write(`
+        <figure class="highlight" style="float: ${align}">
+            <h2 class="highlight">Featured Highlight</h2>
+            <img class="figure" src="${img}" alt="${alt}">
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
+        </figure>
+    `);
+}
+
+
+function test_displayHighlight(id , align="right") {
+
+    const img = "data/highlights/Cell_2025/new_tumor_immune.png";
+    const alt = "alt text";
+    const desc = "<b>A new language to accelerate science.</b> In 2025, Macklin and colleagues developed a new, human-interpretable grammar that can describe the biology governing simulated cell behaviors in plain language, vastly accelerating scientific development. This new technology helps power interpretable virtual tissues in CeCMO. ";
+    const cite = "Macklin et al. (2026)";
+    const url = "https://doi.org/10.1016/j.cell.2025.06.048"; 
+
+    document.write(`
+        <figure class="highlight" style="float: ${align}">
+            <h2 class="highlight">Featured Highlight</h2>
+            <img class="figure" src="${img}" alt="${alt}">
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
+        </figure>
+    `);
+}
+
+
+function display_random_highlight( align="right") {
+    const xhr = new XMLHttpRequest();
+    filename = "./data/highlights.xml";
+    xhr.open("GET", filename, false);
+    xhr.send();
+
+    const xml = xhr.responseXML;
+    const num_highlights = parseInt(xml.querySelector("number_of_highlights").textContent, 10);
+    const ind = Math.floor(Math.random() * num_highlights);
+
+    displayHighlight(ind,align);
+}
+
+</script>
+
+
+<head>
+
+ 
+    <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"> 
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">        
+
+        <meta name="description" content="CeCMO Website (Template)"> 
+        <meta name="keywords" content="CeCMO,Center for Computational Modeling in Oncology,Virtual Tissues,Virtual Trials,Digital Twins,Cancer,Oncology,Modeling,Simulation">  
+         
+        <link rel="stylesheet" type="text/css" media="screen" href="cecmo.css" media="screen and (min-width: 769px)">
+        <link rel="stylesheet" href="cecmo-mobile.css" media="screen and (max-width: 768px)">        
+        
+        <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico"> 
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico"> 
+
+    <title style="color:white;">CeCMO Website: Contact</title> 
+</head>
+
+<body>
+
+    <div class="page"> 
+        <div class="header"> 
+        <img src="images/cecmo-logo.png" alt="CeCMO Logo" style="width:2.8cm;height:2.8cm; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;" class="desktop">  
+        <img src="images/cecmo-logo-full.png" alt="CeCMO Logo" style="width:100%; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;" class="mobile">  
+        <img src="images/banner.png" alt="CeCMO Website" style="width: 21.59cm; height: 3cm; border: 0px solid red; margin-left:0cm;" class="desktop">
+
+
+         <!-- <img src="images/PhysiCell-Logo.png" alt="PhysiCell Logo" style="width:3cm;height:3cm; border: 1px solid red; margin-left: -5mm; margin-right: -5mm;">  -->
+        </div> 
+        
+        <div class="menu">
+            <a href="index.html" class="menu_button"><span class="menu_button">Home</span></a>
+            <a href="Objectives.html" class="menu_button"><span class="menu_button">Objectives</span></a>
+            <a href="Research.html" class="menu_button"><span class="menu_button">Research</span></a>
+            <a href="Impact.html" class="menu_button"><span class="menu_button">Impact</span></a>
+            <!-- <a href="Highlights.html" class="menu_button"><span class="menu_button">Highlights</span></a> -->
+            <a href="People.html" class="menu_button"><span class="menu_button">People</span></a>
+            <a href="Events_Outreach.html" class="menu_button"><span class="menu_button">Events &amp; Outreach</span></a>
+            <a href="News.html" class="menu_button"><span class="menu_button">News</span></a>
+            <a href="Opportunities.html" class="menu_button"><span class="menu_button">Join Us</span></a>
+            <a href="Acknowledgements.html" class="menu_button"><span class="menu_button">Acknowledgements</span></a>
+
+            <a href="Contact.html" class="menu_button"><span class="menu_button">Contact</span></a>
+          </div>
+       
+         
+        <div class="content"> 
+
+            <br />
+               <script>
+       // test_displayHighlight(0,"right"); 
+       // display_random_highlight();
+       </script>
+                
+       <h1>Acknowledgements</h1>
+
+       <p>The Center for Computational Modeling in Oncology is grateful for generous support from:</p>
+
+       <ul>
+            <li>MSU / Corewell Health Alliance</li>
+            <li>National Institutes of Health / NCI</li>
+            <li>Jayne Koskinas Ted Giovanis Foundation for Health and Policy</li>
+       </ul>
+
+       <p>If you would like to discuss opportunities to support the work at CeCMO, please <a href="Contact.html">contact us</a>.</p>
+
+
+<!--
+
+        <h2>A Message from the Director</h2>
+<figure class="left" style="width: 2in;">
+    <img class="figure" src="./images/people/macklin.jpg" alt="Paul Macklin">
+    <figcaption><b> Macklin</b> blah.</figcaption>
+</figure>
+
+<p>
+to be written 
+
+        </p>
+
+    -->
+
+
+       <!--
+       <iframe src="https://www.youtube.com/embed/videoseries?list=PL1IHi3Kb0zyn-HBXeMBLjTU_-rFEKqFKM&autoplay=1" allowfullscreen style="width: 100%; height: 5in; margin-bottom: 1cm;"></iframe>
+        --> 
+
+       </div> 
+        
+       <div class="footer"> 
+       
+       
+        <table style="margin: 0cm; margin-left: 6%; margin-right: 6%; width: 88%;"> 
+            <tr> 
+            <td style="width: 12%; text-align: left;"><a href="Policies.html">Site Policies</a></td>
+            <td style="width: 76%; text-align: center;"> 
+            Last Modified: January 3, 2025 at 2:54 AM (EST)
+           <br>
+           Copyright &copy; 2026-2027 <a href="Contact.html">Paul Macklin &amp; CeCMO</a> </td> 
+            <td style="text-align: right; width: 12%;"> 
+            <a href="http://validator.w3.org/check?uri=referer&referer=https://physicell.org/index.html"> 
+            <img src="images/valid-html5.png" alt="Valid HTML 5" style="width: 0.90166667in;"> 
+            </a> 
+            </td> 
+            </tr> 
+            </table>   
+        </div> 
+       
+        </div> 
+
+
+        
+    </body>
+    </html>
