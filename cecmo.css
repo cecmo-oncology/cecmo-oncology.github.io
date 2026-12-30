@@ -9,7 +9,7 @@ body
 {
  margin: 0cm;
  padding: 0cm;
- font-size: 4mm;
+ font-size: 4.2mm;
 }
 
 /* page layout */
@@ -459,7 +459,6 @@ ul, ol
  margin-left: 4mm;
  margin-right: 0mm;
  padding: 0mm;
- padding-left: 0mm;
  border: 0px solid black;
 }
 

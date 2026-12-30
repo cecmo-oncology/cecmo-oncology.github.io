@@ -1,12 +1,74 @@
 <!DOCTYPE HTML>
 <html lang="en-US">
 
+<script>
+function displayHighlight(id, align="right") {
+
+    filename = "./data/highlights.xml"; 
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", filename, false);
+    xhr.send();
+
+    const xml = xhr.responseXML;
+    const h = xml.querySelector(`highlight[ID="${id}"]`);
+
+    const img = h.querySelector("image").textContent;
+    const alt = h.querySelector("alt").textContent;
+    const desc = h.querySelector("description").textContent;
+    const cite = h.querySelector("citation").textContent;
+    const url = h.querySelector("url").textContent;
+
+    document.write(`
+        <figure class="highlight" style="float: ${align}">
+            <h2 class="highlight">Featured Highlight</h2>
+            <img class="figure" src="${img}" alt="${alt}">
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
+        </figure>
+    `);
+}
+
+
+function test_displayHighlight(id , align="right") {
+
+    const img = "data/highlights/Cell_2025/new_tumor_immune.png";
+    const alt = "alt text";
+    const desc = "<b>A new language to accelerate science.</b> In 2025, Macklin and colleagues developed a new, human-interpretable grammar that can describe the biology governing simulated cell behaviors in plain language, vastly accelerating scientific development. This new technology helps power interpretable virtual tissues in CeCMO. ";
+    const cite = "Macklin et al. (2026)";
+    const url = "https://doi.org/10.1016/j.cell.2025.06.048"; 
+
+    document.write(`
+        <figure class="highlight" style="float: ${align}">
+            <h2 class="highlight">Featured Highlight</h2>
+            <img class="figure" src="${img}" alt="${alt}">
+            <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
+        </figure>
+    `);
+}
+
+
+function display_random_highlight( align="right") {
+    const xhr = new XMLHttpRequest();
+    filename = "./data/highlights.xml";
+    xhr.open("GET", filename, false);
+    xhr.send();
+
+    const xml = xhr.responseXML;
+    const num_highlights = parseInt(xml.querySelector("number_of_highlights").textContent, 10);
+    const ind = Math.floor(Math.random() * num_highlights);
+
+    displayHighlight(ind,align);
+}
+
+</script>
+
+
 <head>
 
  
     <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"> 
  
-        <meta name="description" content="CeCMO Website: Template"> 
+        <meta name="description" content="CeCMO Website (Template)"> 
         <meta name="keywords" content="CeCMO,Center for Computational Modeling in Oncology,Virtual Tissues,Virtual Trials,Digital Twins,Cancer,Oncology,Modeling,Simulation">  
          
         <link rel="stylesheet" type="text/css" media="screen" href="cecmo.css">
@@ -14,21 +76,21 @@
         <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico"> 
         <link rel="icon" type="image/x-icon" href="images/favicon.ico"> 
 
-    <title style="color:white;">PhysiCell Project Website</title> 
+    <title style="color:white;">CeCMO Website</title> 
 </head>
 
 <body>
 
     <div class="page"> 
         <div class="header"> 
-        <img src="images/CeCMO-Logo.png" alt="CeCMO Logo" style="width:2.8cm;height:2.8cm; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;">  
-        <img src="images/banner.png" alt="PhysiCell Project Website" style="width: 21.59cm; height: 3cm; border: 0px solid red; margin-left: 0cm;">  
+        <img src="images/cecmo-logo.png" alt="CeCMO Logo" style="width:2.8cm;height:2.8cm; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;">  
+        <img src="images/banner.png" alt="CeCMO Website" style="width: 21.59cm; height: 3cm; border: 0px solid red; margin-left:0cm;">  
          <!-- <img src="images/PhysiCell-Logo.png" alt="PhysiCell Logo" style="width:3cm;height:3cm; border: 1px solid red; margin-left: -5mm; margin-right: -5mm;">  -->
         </div> 
         
         <div class="menu">
             <a href="index.html" class="menu_button"><span class="menu_button">Home</span></a>
-            <a href="Downloads.html" class="menu_button"><span class="menu_button">Downloads</span></a>
+            <a href="Objectives.html" class="menu_button"><span class="menu_button">Objectives</span></a>
             <a href="Training.html" class="menu_button"><span class="menu_button">Training</span></a>
             <a href="Ecosystem.html" class="menu_button"><span class="menu_button">Software Ecosystem</span></a>
             <a href="Community_Highlights.html" class="menu_button"><span class="menu_button">Community Highlights</span></a>
@@ -44,11 +106,39 @@
        
          
         <div class="content"> 
-        
-       <h1>PhysiCell Project Website</h1>
-       <p>
-        What's old is new again. GoDaddy and WordPress have failed me for the last time. I'm migrating this to good old-fashioned static HTML5 and CSS hosted on GitHub.io. More in a moment. 
-       </p>
+
+            <br />
+               <script>
+       // test_displayHighlight(0,"right"); 
+       display_random_highlight();
+       </script>
+                
+       <h1>Template</h1>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam dictum elementum fringilla. Etiam commodo lectus in libero varius efficitur semper nec quam. Praesent tempor ex et tellus commodo laoreet. Maecenas sit amet nibh vel quam suscipit tincidunt ac sit amet mauris. Sed eu turpis non eros dictum varius sit amet nec felis. Nunc sed efficitur lectus. Aenean et diam purus. In hac habitasse platea dictumst. Etiam diam sem, facilisis a tincidunt in, dapibus sodales mi. Fusce iaculis consequat metus sed malesuada. Pellentesque a diam sed diam iaculis consequat. Nullam est neque, aliquet vel dui eget, imperdiet cursus tortor. Aenean pretium quam vel nunc interdum porta. Proin ut purus ut nisl luctus luctus id nec arcu. Maecenas ornare hendrerit venenatis. Maecenas porta leo odio, nec ornare sapien bibendum ut.</p>
+
+<p>Nullam eleifend vulputate velit vitae malesuada. Morbi condimentum tortor nisi, et tincidunt felis auctor at. Nullam vel eros ultrices, elementum mauris a, scelerisque lorem. Nullam iaculis, magna eu aliquet convallis, urna arcu cursus velit, at congue dui dolor ut metus. Duis volutpat, nulla at egestas fringilla, purus dui facilisis sem, ut faucibus massa mi id nisi. Aenean aliquam nunc massa, at consectetur neque ultricies a. Curabitur dignissim luctus justo in blandit. Pellentesque tempor et nibh vitae tempor. Proin semper libero in venenatis condimentum. In tristique leo a eleifend iaculis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Integer vitae condimentum tortor. Pellentesque et tellus euismod, aliquam leo vel, pharetra leo.
+</p>
+
+<p>Mauris sit amet ipsum orci. Sed mollis odio sapien, et facilisis magna blandit sit amet. Nulla imperdiet massa in tincidunt efficitur. Nunc tempus nibh leo. Ut convallis tempor tellus, vitae luctus erat posuere id. Nunc pharetra semper quam, vel placerat sem consequat quis. Ut ut convallis ante, at tempus risus. Nunc risus leo, iaculis nec tempor nec, aliquet sed ex. Quisque tincidunt volutpat egestas. Suspendisse sollicitudin gravida nisl eu fringilla. Ut vel massa sodales, ullamcorper mi eget, ultricies ante. Suspendisse sollicitudin lacus nibh, non scelerisque risus egestas volutpat. Nulla cursus pharetra risus volutpat mattis. Maecenas sed sapien interdum erat finibus malesuada. Quisque ultricies lorem quis vestibulum dignissim. Cras viverra ante eget odio hendrerit, vel egestas turpis luctus.
+</p>
+
+
+<!--
+
+        <h2>A Message from the Director</h2>
+<figure class="left" style="width: 2in;">
+    <img class="figure" src="./images/people/macklin.jpg" alt="Paul Macklin">
+    <figcaption><b> Macklin</b> blah.</figcaption>
+</figure>
+
+<p>
+to be written 
+
+        </p>
+
+    -->
+
 
        <!--
        <iframe src="https://www.youtube.com/embed/videoseries?list=PL1IHi3Kb0zyn-HBXeMBLjTU_-rFEKqFKM&autoplay=1" allowfullscreen style="width: 100%; height: 5in; margin-bottom: 1cm;"></iframe>
@@ -58,6 +148,7 @@
         
        <div class="footer"> 
        
+       
         <table style="margin: 0cm; margin-left: 6%; margin-right: 6%; width: 88%;"> 
             <tr> 
             <td style="width: 12%; text-align: left;"><a href="Policies.html">Site Policies</a></td>
@@ -66,18 +157,17 @@
            <br>
            Copyright &copy; 2007-2025 <a href="Contact.html">Paul Macklin &amp; the PhysiCell Project</a> </td> 
             <td style="text-align: right; width: 12%;"> 
-            <a href="http://validator.w3.org/check?uri=referer"> 
+            <a href="http://validator.w3.org/check?uri=referer&referer=https://physicell.org/index.html"> 
             <img src="images/valid-html5.png" alt="Valid HTML 5" style="width: 0.90166667in;"> 
             </a> 
             </td> 
             </tr> 
-            </table>  
+            </table>   
         </div> 
        
         </div> 
 
 
-
-</body>
-
-</html>
+        
+    </body>
+    </html>

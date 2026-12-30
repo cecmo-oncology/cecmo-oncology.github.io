@@ -2,7 +2,7 @@
 <html lang="en-US">
 
 <script>
-function displayHighlight(id) {
+function displayHighlight(id, align="right") {
 
     filename = "./data/highlights.xml"; 
 
@@ -20,7 +20,7 @@ function displayHighlight(id) {
     const url = h.querySelector("url").textContent;
 
     document.write(`
-        <figure class="highlight">
+        <figure class="highlight" style="float: ${align}">
             <h2 class="highlight">Featured Highlight</h2>
             <img class="figure" src="${img}" alt="${alt}">
             <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
@@ -29,7 +29,7 @@ function displayHighlight(id) {
 }
 
 
-function test_displayHighlight(id) {
+function test_displayHighlight(id , align="right") {
 
     const img = "data/highlights/Cell_2025/new_tumor_immune.png";
     const alt = "alt text";
@@ -38,7 +38,7 @@ function test_displayHighlight(id) {
     const url = "https://doi.org/10.1016/j.cell.2025.06.048"; 
 
     document.write(`
-        <figure class="highlight">
+        <figure class="highlight" style="float: ${align}">
             <h2 class="highlight">Featured Highlight</h2>
             <img class="figure" src="${img}" alt="${alt}">
             <figcaption>${desc}<br><br>Read <a href="${url}">${cite}</a> to learn more.</figcaption>
@@ -47,7 +47,7 @@ function test_displayHighlight(id) {
 }
 
 
-function display_random_highlight() {
+function display_random_highlight( align="right") {
     const xhr = new XMLHttpRequest();
     filename = "./data/highlights.xml";
     xhr.open("GET", filename, false);
@@ -57,7 +57,7 @@ function display_random_highlight() {
     const num_highlights = parseInt(xml.querySelector("number_of_highlights").textContent, 10);
     const ind = Math.floor(Math.random() * num_highlights);
 
-    displayHighlight(ind);
+    displayHighlight(ind,align);
 }
 
 </script>
@@ -106,25 +106,34 @@ function display_random_highlight() {
        
          
         <div class="content"> 
+
+            <br />
+               <script>
+       displayHighlight(0);
+       // test_displayHighlight(0,"right"); 
+       // display_random_highlight();
+       </script>
                 
        <h1>Introducing CeCMO</h1>
 
-       <script>
-       // displayHighlight(0);
-       // test_displayHighlight(0); 
-        display_random_highlight();
-       </script>
+<p>Since the start of the <a href="https://en.wikipedia.org/wiki/War_on_cancer">War on Cancer</a>, we’ve seen a heartbreaking story over and over again: a new therapy shows incredible promise in the wet lab, only to disappoint in clinical trials and actual patient care. Digging deeper, we know that <b>cancers are highly adaptive and complex multicellular ecosystems</b>. Even when a drug reaches its intended target cells, off-target cell responses and unexpected cell-cell interactions can percolate through this system to drive resistance, adverse side effects, and treatment failure. </p>
 
-       <p>Cancerous tissues are highly adaptive multicellular ecosystems whose cells interact and communicate through chemical and physical signals. During treatment, off-target single-cell responses and cell-cell interactions can drive unintended emergent tissue-level responses, culminating in treatment failure. To improve patient survivorship, therapeutic design must ac-count for these cancer systems dynamics from the very beginning&mdash;from early experimentation to clinical trial design and practice. We require new model systems&mdash;physics-based computational models grounded in solid biological data and knowledge&mdash;that can drive better understanding of complex cancer tissue ecosystems, rapidly explore new treatment ideas, and design more effective clinical trials. Ultimately, these physics-based simulation models will form the basis of cancer patient digital twins: cancer forecasting models calibrated to individual patients to predict their cancer dynamics and treatment response, and to virtually explore and rank thousands of possible treatment plans to help oncologists attain better therapeutic outcomes.</p>
-
-       <p>CeCMO&mdash;the Center for Computational Modeling in Oncology&mdash;was founded to address these needs.</p>
-   
-<p>       
-Shared mission to bring computational modeling to the wetlab and clinic: 
-Develop shared ecosystem and community for virtual tissue laboratories, virtual trials, and digital twins
-Unite computational, experimental, engineering, and clinical expertise across Grand Rapids, Michigan, and beyond
-A national resource for visitors, training activities, hackathons, pilot projects, open tools and more
+<p><b>To design better treatments, we need tools to understand cancer as a complex system.</b> One such tool is computational modeling: using mathematical and simulation models to create <b><a href="https://humanmedicine.msu.edu/news/2026-paul-macklin-brings-digital-twin-technology-to-cancer-research.html">virtual laboratories</a></b> to probe how a drug that targets one cell behavior can drive emergent system behavior, and ultimately use <b>engineering principles</b> to choose targeted therapies to achieve systems-level goals of controlling and eliminating tumors. 
 </p>
+
+<p>Truly impactful computational tools can't be created in a vacuum. They don’t just use experimental and clinical data to train models in faraway data centers; they work hand-in-hand with biologists, engineers, and clinicians to identify clinical needs and opportunities, reason through hypotheses, and jointly build, test and refine tools. Computational tools leverage expertise and aggregate knowledge that can be continuously improved with data, experiments, and collaboration across disciplines.</p>
+
+<p style="font-weight:bold;">The Center for Computational Modeling in Oncology (CeCMO) was founded as a multidisciplinary environment that will design the next generation of computational modeling tools for the fight against cancer. </p>
+
+<p>       
+Our shared mission is to bring computational modeling to the wet lab and clinical cancer care: 
+<ul>
+<li>Develop a shared ecosystem and community for virtual tissue laboratories, virtual trials, and digital twins</li>
+<li>Unite computational, experimental, engineering, and clinical expertise across Grand Rapids, Michigan, and beyond</li>
+<li>Create a national resource for visitors, training activities, hackathons, pilot projects, open tools and more</li>
+</ul>
+</p>
+
 
 
 <!--
