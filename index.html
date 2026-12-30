@@ -67,12 +67,15 @@ function display_random_highlight( align="right") {
 
  
     <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"> 
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">        
  
         <meta name="description" content="CeCMO Website"> 
         <meta name="keywords" content="CeCMO,Center for Computational Modeling in Oncology,Virtual Tissues,Virtual Trials,Digital Twins,Cancer,Oncology,Modeling,Simulation">  
          
-        <link rel="stylesheet" type="text/css" media="screen" href="cecmo.css">
-        
+        <link rel="stylesheet" type="text/css" media="screen" href="cecmo.css" media="screen and (min-width: 769px)">
+        <link rel="stylesheet" href="cecmo-mobile.css" media="screen and (max-width: 768px)">        
+
         <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico"> 
         <link rel="icon" type="image/x-icon" href="images/favicon.ico"> 
 
@@ -83,9 +86,9 @@ function display_random_highlight( align="right") {
 
     <div class="page"> 
         <div class="header"> 
-        <img src="images/cecmo-logo.png" alt="CeCMO Logo" style="width:2.8cm;height:2.8cm; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;">  
-        <img src="images/banner.png" alt="CeCMO Website" style="width: 21.59cm; height: 3cm; border: 0px solid red; margin-left:0cm;">  
-         <!-- <img src="images/PhysiCell-Logo.png" alt="PhysiCell Logo" style="width:3cm;height:3cm; border: 1px solid red; margin-left: -5mm; margin-right: -5mm;">  -->
+        <img src="images/cecmo-logo.png" alt="CeCMO Logo" style="width:2.8cm;height:2.8cm; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;" class="desktop">  
+        <img src="images/cecmo-logo-full.png" alt="CeCMO Logo" style="width:100%; border: 0px solid red; margin-left: 0mm; margin-right: 0mm; margin-bottom: 1mm;" class="mobile">  
+        <img src="images/banner.png" alt="CeCMO Website" style="width: 21.59cm; height: 3cm; border: 0px solid red; margin-left:0cm;" class="desktop">
         </div> 
         
         <div class="menu">
