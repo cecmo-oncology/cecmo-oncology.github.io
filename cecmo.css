@@ -1143,7 +1143,7 @@ dt
   hyphens: auto;
 }
 dt:after
-{ content: ":" }
+{ content: ": " }
 
 dd
 {

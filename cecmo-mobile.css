@@ -555,3 +555,25 @@ h2.highlight {
 {
   display: block;
 }
+
+dt
+{
+  font-weight: bold; 
+  margin-left: -5mm;
+  margin-right: 2mm;
+  border: 0px solid blue; 
+  float: left;
+  text-decoration: underline;
+
+  hyphens: auto;
+}
+dt:after
+{ content: ": " }
+
+dd
+{
+  margin-left: 0mm;
+  border: 0px solid magenta;   
+
+  hyphens: auto;
+}
